@@ -15,3 +15,4 @@ def show_salary(emp: Employee):
 
 show_salary(FullTimeEmployee())
 show_salary(Intern())
+

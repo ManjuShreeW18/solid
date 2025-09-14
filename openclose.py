@@ -1,17 +1,30 @@
-def calc_area(shape):
+from abc import ABC, abstractmethod
 
-    if shape['type']=='Circle':
-        print("area of circle :")
-        return 3.14 *shape['radius']*shape['radius']
-    
-    elif shape['type']=='rectangle':
-        print("area of rect:")
-        return shape['length']*shape['width']
-    else:
-        print("not a shape")
+# Base class
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
 
-Circle={'type':'Circle','radius':4}
-rectangle={'type':'rectangle','length':4,'width':5}
+# Extended shape classes
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
 
-print(calc_area(Circle))
-print(calc_area(rectangle))
+    def area(self):
+        return 3.14 * self.r ** 2
+
+class Square(Shape):
+    def __init__(self, s):
+        self.s = s
+
+    def area(self):
+        return self.s ** 2
+
+# Calculator
+def print_area(shape: Shape):
+    print("Area:", shape.area())
+
+# Usage
+print_area(Circle(3))   # Output: Area: 28.26
+print_area(Square(4))   # Output: Area: 16

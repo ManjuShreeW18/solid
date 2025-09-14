@@ -10,8 +10,8 @@ class Electric(Car):
     def start(self):
         print("electric car starting")
 
-def drive(Car):
-    Car.start()
+def drive(c1:Car):
+    c1.start()
 
 g1=Gascar()
 e1=Electric()
